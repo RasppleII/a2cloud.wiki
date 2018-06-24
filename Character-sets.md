@@ -43,3 +43,9 @@ UTF-8 characters 0-127 is same as ASCII
 UTF-8 characters 128+ are between two and four bytes and can represent everything (I guess)
 UTF-16 characters are between two and four bytes, and are endian-sensitive
 UTF-32 characters are always four bytes, and are endian-sensitive
+
+_iKarith adds 2018-06-23:_
+
+We've discussed that this setup is less than ideal and in fact the current behavior doesn't match what is discussed here.  Instead, LANG=C is happening by default due to an error.  This is probably for the best for the serial login and ought to become the explicit default.
+
+Moreover, IBM CP437 is supported by Spectrum at least (with a bug that may or may not be fixed at the time of writing—really should check on that), and we don't generate a locale with that character set at all.  We ought to.
